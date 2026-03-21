@@ -3,10 +3,14 @@ from snake_body import Snake
 from apple import Apple
 import time
 from score_board import Score
+j=0
 def right_turn():
-    segments[0].right(90)
+
+        segments[0].right(90)
+
 def left_turn():
-    segments[0].left(90)  
+
+        segments[0].left(90)
 screen=Screen()
 screen.listen()
 screen.bgcolor("black")
@@ -17,17 +21,14 @@ obj_snake=Snake()
 segments=obj_snake.snake_body()
 screen.update()
 apple=Apple()
-j=0
 score=Score()
 score.score_board(j)
 coord=apple.apple_maker()
 screen.onkey(right_turn,"d")
 screen.onkey(left_turn,"a")
 while True:
-    screen.update()
-    time.sleep(0.1)
     obj_snake.snake_movement()
-    if segments[0].xcor()>280 or segments[0].xcor()<-280 or segments[0].ycor()>280 or segments[0].ycor()<-280 or obj_snake.condition_check()==False :
+    if segments[0].xcor()>280 or segments[0].xcor()<-280 or segments[0].ycor()>280 or segments[0].ycor()<-280  or obj_snake.condition_check()==False :
         t=Turtle()
         t.penup()
         t.hideturtle()
@@ -42,5 +43,5 @@ while True:
         j=j+1
         obj_snake.segment_adder()
         score.score_board(j)
-    screen.update()     
+    screen.update()
 screen.exitonclick()

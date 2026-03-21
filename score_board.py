@@ -10,6 +10,7 @@ class Score(Turtle):
     def score_board(self,score):
         self.clear()
         self.write(f"Score : {score}",font=("arial",20,"normal"))
+        
 
 
 
